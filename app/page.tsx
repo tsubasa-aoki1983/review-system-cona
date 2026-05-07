@@ -44,14 +44,34 @@ const [service, setService] = useState("");
 const [submitted, setSubmitted] = useState(false);
 
 const googleReviewUrl =
-"https://search.google.com/local/writereview?placeid=ChIJqbWJbAD1GGARGFiiVhgs8g8";
+"https://search.google.com/local/writereview?placeid=ChIJy5AQMzvzGGARvu7AfeWtFjY";
 
 const options = ["非常に満足", "満足", "普通", "不満足"];
 
 const canGoNext =
 rating > 0 && taste !== "" && speed !== "" && service !== "";
 
-const handleSubmit = () => {
+const handleSubmit = async () => {
+
+await fetch(
+"https://script.google.com/macros/s/AKfycbzUaRVKFbJ3sDLCJQjKs5rWwWCQeLMy36C_Ao0--fw0eK_FT1Nv4xx-qzUw0fIfXD37/exec",
+{
+method: "POST",
+mode: "no-cors",
+headers: {
+"Content-Type": "application/json",
+},
+body: JSON.stringify({
+storeName: "CONA幡ヶ谷店",
+rating: rating,
+comment:
+`味:${taste} / スピード:${speed} / 接客:${service}`,
+redirectedToGoogle: rating >= 4 ? "yes" : "no",
+userAgent: navigator.userAgent,
+}),
+}
+);
+
 setSubmitted(true);
 };
 
@@ -110,7 +130,7 @@ return (
 <main className="min-h-screen bg-orange-50 flex items-center justify-center p-6">
 <div className="bg-white rounded-2xl shadow-lg p-6 max-w-md w-full">
 <h1 className="text-3xl font-bold text-center mb-6">
-オオドリー桜新町店
+CONA幡ヶ谷店
 </h1>
 
 <h2 className="text-xl text-center mb-4">
